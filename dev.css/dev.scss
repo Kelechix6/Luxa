@@ -4,6 +4,32 @@
     box-sizing: border-box;
     scroll-behavior: smooth;
 }
+#loader {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: #0d0e10;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.4s;
+  .loader-content {
+    color: #0d580c;
+    font-size: 3rem;
+    letter-spacing: 2px;
+    font-family: 'Fira Mono', 'Consolas', monospace;
+    border-right: 3px solid #0d580c;
+    white-space: nowrap;
+    overflow: hidden;
+    width: 0;
+    animation: blink-caret 0.7s steps(1) infinite;
+  }
+}
+
+@keyframes blink-caret {
+  0%, 100% { border-color: transparent; }
+  50% { border-color: #0d580c; }
+}
 body{
     background-color: #0d0e10;
     color: #fff;
@@ -160,6 +186,10 @@ img{
             display: flex;
             align-items: center;
             justify-content: space-between;
+            a{
+                color: #0d580c;
+                text-decoration: none;
+            }
           .img{
               margin-bottom: 2.4rem;
            
