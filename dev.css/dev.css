@@ -5,41 +5,6 @@
   scroll-behavior: smooth;
 }
 
-#loader {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: #0d0e10;
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: opacity 0.4s;
-  font-family: "helvetica";
-  font-size: 5rem;
-}
-#loader .loader-content {
-  color: #0d580c;
-  font-size: 3rem;
-  letter-spacing: 2px;
-  font-family: "Fira Mono", "Consolas", monospace;
-  border-right: 3px solid #0d580c;
-  white-space: nowrap;
-  overflow: hidden;
-  width: 0;
-  animation: blink-caret 0.7s steps(1) infinite;
-}
-
-@keyframes blink-caret {
-  0%, 100% {
-    border-color: transparent;
-  }
-  50% {
-    border-color: #0d580c;
-  }
-}
 body {
   background-color: #0d0e10;
   color: #fff;
@@ -114,6 +79,10 @@ img {
   border-bottom: 1px solid #0d580c;
   padding-bottom: 1rem;
 }
+.main .text .mid_b a {
+  color: #0d580c;
+  text-decoration: none;
+}
 .main .img img {
   width: 100%;
   height: 400px;
@@ -166,6 +135,10 @@ img {
   width: 180px;
   margin-bottom: 8.3rem;
 }
+.about .grid .grid1 .link a {
+  color: #0d580c;
+  text-decoration: none;
+}
 .about .grid .grid1 .img {
   width: 460px;
 }
@@ -178,6 +151,7 @@ img {
 .services .text .serv {
   color: #818283;
   font-size: 6rem;
+  margin: 2rem;
 }
 .services .text .middle {
   font-size: 1.6rem;
@@ -235,11 +209,19 @@ img {
   text-decoration: none;
   color: gray;
 }
+.services marquee {
+  background: #1c1c1c;
+  padding: 2.4rem;
+  font-size: 4rem;
+  margin-top: 6rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
 
 .footer {
   width: 100%;
   padding: 2rem 0;
-  margin-top: 4rem;
+  margin-top: 24rem;
   background: rgba(28, 26, 26, 0.08);
   box-shadow: 0 8px 32px 0 rgba(177, 181, 234, 0.18);
   backdrop-filter: blur(8px);

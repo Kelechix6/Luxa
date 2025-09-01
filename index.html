@@ -5,14 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/dev.css/dev.css">
     <link rel="stylesheet" href="/ulities.css/ul.css">
-
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13/dist/ScrollTrigger.min.js"></script>
     <script src="/dev.js/dev.js"></script>
     <title>Luxa</title>
 </head>
 <body>
-    <section class="header container">
+    <section class="header container" id="header">
         <div class="nav">
             <p class="logo">LXa</p>
                 <div class="menu-items">
@@ -26,19 +25,19 @@
         </div>
     </section>
     <section class="main container">
-        <div class="text">
-            <p class="bold"><i>Luxa</i> <br>Excursions</p>
+        <div class="text" id="reveal-1">
+            <p class="bold" id><i>Luxa</i> <br>Excursions</p>
             <p class="mid bot">The most popular and trusted <br> travel agency in the Netherlands.</p>
-            <p class="mid_b bot">EXPLORE DESTINATIONS ^ </p>
+            <p class="mid_b bot"><a href="">EXPLORE DESTINATIONS</a></p>
         </div>
-        <div class="img">
-            <img src="/assets/runkai-zhang-Sq4OJiqYhHE-unsplash.jpg" alt="">
+        <div class="img" id="reveal-1">
+            <img src="/assets/runkai-zhang-Sq4OJiqYhHE-unsplash.jpg" alt="" id="img">
         </div>
     </section>
     <section class="about container" id="about">
         <div class="grid">
                <div class="grid1">
-            <img src="/assets/oswald-elsaboath-OAiTdZeoNtk-unsplash.jpg" alt="">
+            <img src="/assets/oswald-elsaboath-OAiTdZeoNtk-unsplash.jpg" alt="" id="reveal-2">
             <p class="mid">Why Choose Us?</p>
             <p class="midd">
                 <span>Professional team</span>
@@ -46,23 +45,23 @@
                 <br> making sure you enjoy every moment</p>
             </p>
         </div>
-        <div class="grid1">
+        <div class="grid1" id="fade-in">
             <p class="ab">About Us</p>
-            <span class="hl">The Highest Level Of <br>
+            <span class="hl" id="reveal-2">The Highest Level Of <br>
             Comfort, Convenience <br> and Service</span>
-            <p class="mid_d">At Luxa Excursions, we combine premuim <br>
+            <p class="mid_d" id="reveal-3">At Luxa Excursions, we combine premuim <br>
             service with attention to detail. Whether it's a <br> private journey tailored 
             just for you, a shared <br>group experience, or a seamless transfer - we <br>
             take care of everything so you can enjoy every br moment.
             </p>
-            <p class="link">MORE ABOUT US ^</p>
+            <p class="link"><a href="">MORE ABOUT US</a></p>
               <p class="midd">
                 <span>Flexibility</span>
                 <p>From historic landmarks to airports and
                 <br>ports - we take you where you need to go</p>
             </p>
         </div>
-        <div class="grid1">
+        <div class="grid1" id="reveal-3">
             <img class="img" src="/assets/valeria-kodra-Dc5-AhxCnH8-unsplash.jpg" alt="">
           
         </div>
@@ -70,16 +69,17 @@
      
     </section>
 
-    <section class="services container " id="tour">
+    <section class="services" id="tour">
         
         <div class="text">
             <p class="serv">Services</p>
+         
             <p class="middle">What we offer?</p>
             <p class="deep">From a private tour and a scheduled route to an accessible 
             <br>travel experience - we've got the perfect option for you</p>
         </div>
 
-        <div class="boxes">
+        <div class="boxes container">
             <div class="box">
                   <div class="img">
                      <img src="/assets/margaret-polinder-76Qm6dBgJZ4-unsplash.jpg" alt="">
@@ -122,6 +122,7 @@
                 <a href="#">EXPLORE TOURS </a>
             </div>
         </div>
+           <marquee behavior="" direction="">Private Tours. Scheduled Tours. Transfers. Wheelchair Accessibility.</marquee>
     </section>
     <footer class="footer">
       <div class="footer-content">© 2025 Luxa. All rights reserved.</div>

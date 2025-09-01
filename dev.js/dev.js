@@ -1,3 +1,4 @@
+
 window.addEventListener('DOMContentLoaded', () => {
   const loaderText = document.querySelector('.loader-content');
   if (loaderText) {
@@ -15,21 +16,91 @@ window.addEventListener('DOMContentLoaded', () => {
     }
     typeWriter();
   }
-});
 
-window.addEventListener('load', () => {
-  const loader = document.getElementById('loader');
-  if (loader) {
-    setTimeout(() => {
-      gsap.to(loader, {
+  // GSAP text reveal for #reveal-1, #reveal-2, #reveal-3, #tour
+  if (window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+      // Smooth text reveal for header
+      gsap.from('#header .logo, #header .menu-items li, #header .cta', {
         opacity: 0,
-        duration: 1,
+        y: 40,
+        duration: 1.1,
+        stagger: 0.12,
         ease: 'power2.out',
-        onComplete: () => loader.style.display = 'none'
+        delay: 0.1,
+        scrollTrigger: {
+          trigger: '#header',
+          start: 'top 80%',
+          toggleActions: 'play none none none'
+        }
       });
-    }, 1200); // Wait for typewriter to finish
+
+      // Fade out hero image on scroll (ensure this is present and after registerPlugin)
+      gsap.to('#img', {
+        opacity: 0,
+        duration: 0.8,
+        ease: 'power1.out',
+        scrollTrigger: {
+          trigger: '#img',
+          start: 'top 60%',
+          end: 'bottom top',
+          scrub: true
+        }
+      });
+ 
+      // Smooth text reveal for #reveal-1 (all children)
+      gsap.from('#reveal-1 > *', {
+        opacity: 0,
+        y: 40,
+        duration: 1.1,
+        stagger: 0.13,
+        ease: 'power2.out',
+        delay: 0.2,
+        scrollTrigger: {
+          trigger: '#reveal-1',
+          start: 'top 80%',
+          toggleActions: 'play none none none'
+        }
+      });
+    gsap.from('#reveal-2', {
+      opacity: 0,
+      y: 40,
+      duration: 1.2,
+      delay: 0.4,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: '#reveal-2',
+        start: 'top 85%',
+        toggleActions: 'play none none none'
+      }
+    });
+    gsap.from('#reveal-3', {
+      opacity: 0,
+      y: 40,
+      duration: 1.2,
+      delay: 0.6,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: '#reveal-3',
+        start: 'top 85%',
+        toggleActions: 'play none none none'
+      }
+    });
+    gsap.from('#tour .text', {
+      opacity: 0,
+      y: 40,
+      duration: 1.2,
+      delay: 0.2,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: '#tour .text',
+        start: 'top 85%',
+        toggleActions: 'play none none none'
+      }
+    });
   }
 });
+
 
 // 1. Mobile Nav Animation
 const nav = document.querySelector('.nav');
@@ -96,7 +167,7 @@ gsap.utils.toArray(['.about', '.services', '.footer']).forEach(section => {
   gsap.from(section, {
     opacity: 0,
     y: 60,
-    duration: 1,
+    duration: 3,
     ease: 'power2.out',
     scrollTrigger: {
       trigger: section,
@@ -124,3 +195,52 @@ gsap.utils.toArray('.about .grid1 img, .services .img img').forEach(img => {
 // Animate .main text on load
 gsap.from('.main .text .bold', { opacity: 0, y: 40, duration: 1, delay: 0.2 });
 gsap.from('.main .text .bot', { opacity: 0, y: 40, duration: 1, delay: 0.5 });
+// Text reveal animations for #reveal-1, #reveal-2, #reveal-3, and #tour
+gsap.from('#reveal-1', {
+  opacity: 0,
+  y: 40,
+  duration: 1.2,
+  delay: 0.2,
+  ease: 'power2.out',
+  scrollTrigger: {
+    trigger: '#reveal-1',
+    start: 'top 80%',
+    toggleActions: 'play none none none'
+  }
+});
+gsap.from('#reveal-2', {
+  opacity: 0,
+  y: 40,
+  duration: 1.2,
+  delay: 0.4,
+  ease: 'power2.out',
+  scrollTrigger: {
+    trigger: '#reveal-2',
+    start: 'top 85%',
+    toggleActions: 'play none none none'
+  }
+});
+gsap.from('#reveal-3', {
+  opacity: 0,
+  y: 40,
+  duration: 1.2,
+  delay: 0.6,
+  ease: 'power2.out',
+  scrollTrigger: {
+    trigger: '#reveal-3',
+    start: 'top 85%',
+    toggleActions: 'play none none none'
+  }
+});
+gsap.from('#tour .text', {
+  opacity: 0,
+  y: 40,
+  duration: 1.2,
+  delay: 0.2,
+  ease: 'power2.out',
+  scrollTrigger: {
+    trigger: '#tour .text',
+    start: 'top 85%',
+    toggleActions: 'play none none none'
+  }
+});
